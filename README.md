@@ -1,5 +1,11 @@
 # Karthik's Cart — Full-Stack E-Commerce Platform
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://e-commerce-website-karthik-s-cart.vercel.app)
+[![React](https://img.shields.io/badge/React-TypeScript-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Flask](https://img.shields.io/badge/Flask-REST_API-000000?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-SQLAlchemy-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Razorpay](https://img.shields.io/badge/Razorpay-HMAC--SHA256-0C2451?style=flat-square)](https://razorpay.com/)
+
 Karthik's Cart is a complete, modern, multi-category e-commerce web platform engineered with **React (TypeScript + Vite + Tailwind CSS)** on the frontend, **Python (Flask REST API + SQLAlchemy)** on the backend, **PostgreSQL** relational database, and **Razorpay** payment gateway integration (online payment with cryptographic HMAC-SHA256 signature verification and Cash on Delivery).
 
 ---
@@ -227,3 +233,37 @@ Production requires `DATABASE_URL`, `SECRET_KEY`, and `JWT_SECRET_KEY`. The Blue
 | `SEED_CUSTOMER_EMAIL` / `SEED_CUSTOMER_PASSWORD` | Required only when opting into a local demo customer | Not used |
 | `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` | Optional test keys | Optional; required for real payments |
 | `VITE_API_BASE_URL` | Defaults to `/api` and uses the Vite proxy | Defaults to same-origin `/api` |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    U[Shopper / Admin Browser] -->|HTTPS| FE[React + TypeScript + Vite<br/>Tailwind CSS]
+    FE -->|/api REST + JWT| BE[Flask REST API<br/>SQLAlchemy]
+    BE --> DB[(PostgreSQL / SQLite<br/>13 Normalized Tables)]
+    BE -->|Order & HMAC Verification| RP[Razorpay Payment Gateway]
+```
+
+---
+
+## Troubleshooting
+
+- **Frontend cannot reach `/api`**: Confirm `python run.py` is running on port `5000` (Vite proxies `/api` to the Flask backend in development).
+- **Razorpay signature verification fails**: Double-check `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `backend/.env` match your active test/live pair.
+- **No admin account on fresh database**: Register a normal user via `/register`, or enable `SEED_DEMO_USERS=true` with private credentials in `backend/.env` and run `python -m seed.seed_data`.
+
+---
+
+## Future Improvements
+
+- Add GitHub Actions CI running backend tests and frontend build checks.
+- Add product review submission UI and automated email order confirmations.
+- Move from free-tier ephemeral Postgres to persistent managed PostgreSQL for long-term deployments.
+
+---
+
+## Author
+
+**Keshaboina Karthik** — [GitHub](https://github.com/keshaboinakarthikyadav05-sketch) · [LinkedIn](https://www.linkedin.com/in/keshaboina-karthik-yadav-200510o)
